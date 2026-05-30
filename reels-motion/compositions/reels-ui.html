@@ -1,0 +1,392 @@
+<template id="reels-ui-template">
+  <div
+    data-composition-id="reels-ui"
+    data-width="1080"
+    data-height="1920"
+    data-duration="15"
+  >
+    <div class="canvas-bg"></div>
+    <div class="orb orb-a" data-layout-ignore></div>
+    <div class="orb orb-b" data-layout-ignore></div>
+    <div class="grain" data-layout-ignore></div>
+
+    <!-- Scene 1: Logo reveal -->
+    <div id="scene-logo" class="scene">
+      <div class="scene-content logo-stage">
+        <div class="logo-stack">
+          <div class="logo-glow" aria-hidden="true"></div>
+          <img
+            class="logo-img"
+            src="../assets/logo-dovietalk.png"
+            alt="dovietalk"
+            width="520"
+            height="520"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 2: Brand + tagline -->
+    <div id="scene-brand" class="scene">
+      <div class="scene-content brand-stage">
+        <div class="logo-stack logo-stack-sm">
+          <div class="logo-glow logo-glow-sm" aria-hidden="true"></div>
+          <img
+            class="logo-img logo-img-sm"
+            src="../assets/logo-dovietalk.png"
+            alt=""
+            width="280"
+            height="280"
+          />
+        </div>
+        <h1 class="wordmark">dovietalk</h1>
+        <p class="tagline">Percakapan real-time.<br />Tanpa hambatan bahasa.</p>
+        <div class="tagline-rule"></div>
+      </div>
+    </div>
+
+    <!-- Scene 3: Product beats -->
+    <div id="scene-product" class="scene">
+      <div class="scene-content product-stage">
+        <p class="product-eyebrow">Built for teams & creators</p>
+        <div class="product-card card-a">
+          <span class="card-icon">🎙</span>
+          <div>
+            <div class="card-title">Live voice</div>
+            <div class="card-desc">Terjemahan saat obrolan berlangsung</div>
+          </div>
+        </div>
+        <div class="product-card card-b">
+          <span class="card-icon">🌐</span>
+          <div>
+            <div class="card-title">Multilingual</div>
+            <div class="card-desc">Satu room, banyak bahasa</div>
+          </div>
+        </div>
+        <div class="product-card card-c">
+          <span class="card-icon">⚡</span>
+          <div>
+            <div class="card-title">Low latency</div>
+            <div class="card-desc">Respons cepat seperti obrolan biasa</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 4: Outro -->
+    <div id="scene-outro" class="scene">
+      <div class="scene-content outro-stage">
+        <img
+          class="logo-img logo-img-xs"
+          src="../assets/logo-dovietalk.png"
+          alt=""
+          width="200"
+          height="200"
+        />
+        <h2 class="outro-wordmark">dovietalk</h2>
+        <p class="outro-pill">Coming soon</p>
+        <p class="outro-url">dovietalk.com</p>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="reels-ui"] {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        font-family: Inter, system-ui, sans-serif;
+        color: #1a2a3a;
+      }
+
+      .canvas-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          145deg,
+          #b8ddf5 0%,
+          #f8f6f2 38%,
+          #e8d8f0 62%,
+          #f5d4b8 100%
+        );
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      .orb-a {
+        width: 640px;
+        height: 640px;
+        background: #b8ddf5;
+        top: -80px;
+        left: -120px;
+      }
+      .orb-b {
+        width: 520px;
+        height: 520px;
+        background: #f5d4b8;
+        bottom: 120px;
+        right: -100px;
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.04;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        opacity: 0;
+      }
+
+      .scene-content {
+        width: 100%;
+        height: 100%;
+        padding: 160px 72px 140px;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+      }
+
+      .logo-stage {
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-stack {
+        position: relative;
+        width: 520px;
+        height: 520px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-glow {
+        position: absolute;
+        width: 110%;
+        height: 110%;
+        border-radius: 28%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.85) 0%,
+          rgba(184, 221, 245, 0.35) 45%,
+          transparent 70%
+        );
+        filter: blur(24px);
+      }
+
+      .logo-img {
+        position: relative;
+        z-index: 2;
+        width: 520px;
+        height: 520px;
+        object-fit: contain;
+        border-radius: 22%;
+        filter: drop-shadow(0 28px 60px rgba(61, 107, 140, 0.22));
+      }
+
+      .logo-stack-sm {
+        width: 280px;
+        height: 280px;
+        margin: 0 auto 36px;
+      }
+      .logo-img-sm {
+        width: 280px;
+        height: 280px;
+      }
+      .logo-glow-sm {
+        filter: blur(16px);
+      }
+
+      .brand-stage {
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+        padding-top: 220px;
+      }
+
+      .wordmark {
+        font-size: 108px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        color: #1a2a3a;
+        line-height: 1;
+      }
+
+      .tagline {
+        margin-top: 32px;
+        font-size: 40px;
+        font-weight: 500;
+        line-height: 1.35;
+        color: #3d6b8c;
+        max-width: 780px;
+      }
+
+      .tagline-rule {
+        width: 120px;
+        height: 4px;
+        margin-top: 48px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #b8ddf5, #f5d4b8);
+      }
+
+      .product-stage {
+        justify-content: center;
+        gap: 28px;
+      }
+
+      .product-eyebrow {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #3d6b8c;
+        margin-bottom: 12px;
+      }
+
+      .product-card {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        padding: 36px 40px;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(255, 255, 255, 0.75);
+        box-shadow: 0 16px 48px rgba(61, 107, 140, 0.12);
+      }
+
+      .card-icon {
+        font-size: 44px;
+        line-height: 1;
+      }
+
+      .card-title {
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .card-desc {
+        margin-top: 6px;
+        font-size: 28px;
+        font-weight: 500;
+        color: #3d6b8c;
+      }
+
+      .outro-stage {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .logo-img-xs {
+        width: 200px;
+        height: 200px;
+        border-radius: 22%;
+        filter: drop-shadow(0 16px 40px rgba(61, 107, 140, 0.2));
+      }
+
+      .outro-wordmark {
+        font-size: 88px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+      }
+
+      .outro-pill {
+        margin-top: 8px;
+        font-size: 30px;
+        font-weight: 700;
+        padding: 16px 36px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.65);
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        color: #3d6b8c;
+      }
+
+      .outro-url {
+        margin-top: 24px;
+        font-size: 32px;
+        font-weight: 600;
+        color: #3d6b8c;
+        opacity: 0.85;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set("#scene-logo", { opacity: 1 });
+      gsap.set(["#scene-brand", "#scene-product", "#scene-outro"], { opacity: 0 });
+
+      // Background drift (full 15s)
+      tl.to(".orb-a", { x: 50, y: 40, duration: 15, ease: "none" }, 0);
+      tl.to(".orb-b", { x: -40, y: -30, duration: 15, ease: "none" }, 0);
+      tl.to(
+        ".canvas-bg",
+        { backgroundPosition: "60% 40%", duration: 15, ease: "none" },
+        0,
+      );
+
+      // —— Scene 1: Logo reveal (0–4.5s) ——
+      tl.from(".logo-glow", { scale: 0.6, opacity: 0, duration: 1, ease: "power2.out" }, 0.2);
+      tl.from(
+        ".logo-img",
+        { scale: 0.72, opacity: 0, rotation: -6, duration: 1.1, ease: "power3.out" },
+        0.35,
+      );
+      tl.to(
+        ".logo-stack",
+        { y: -12, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 },
+        1.6,
+      );
+      tl.to(".logo-glow", { opacity: 0.9, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 2 }, 1.4);
+      tl.to("#scene-logo", { opacity: 0, scale: 0.94, duration: 0.55, ease: "power2.in" }, 4.0);
+
+      // —— Scene 2: Brand (3.8–9.5s) ——
+      tl.set("#scene-brand", { opacity: 1 }, 3.85);
+      tl.from(".logo-stack-sm", { y: 40, opacity: 0, duration: 0.7, ease: "power3.out" }, 4.0);
+      tl.from(".wordmark", { y: 50, opacity: 0, duration: 0.65, ease: "power3.out" }, 4.35);
+      tl.from(".tagline", { y: 30, opacity: 0, duration: 0.55, ease: "power2.out" }, 4.65);
+      tl.fromTo(
+        ".tagline-rule",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.5, ease: "power2.out", transformOrigin: "center" },
+        5.0,
+      );
+      tl.to("#scene-brand", { opacity: 0, y: -40, duration: 0.5, ease: "power2.in" }, 8.9);
+
+      // —— Scene 3: Product (8.6–12.8s) ——
+      tl.set("#scene-product", { opacity: 1 }, 8.65);
+      tl.from(".product-eyebrow", { opacity: 0, y: 20, duration: 0.45, ease: "power2.out" }, 8.8);
+      tl.from(".card-a", { x: -80, opacity: 0, duration: 0.5, ease: "power3.out" }, 9.05);
+      tl.from(".card-b", { x: 80, opacity: 0, duration: 0.5, ease: "power3.out" }, 9.35);
+      tl.from(".card-c", { y: 50, opacity: 0, duration: 0.5, ease: "power3.out" }, 9.65);
+      tl.to(".product-card", { y: -6, duration: 0.7, stagger: 0.1, ease: "sine.inOut", yoyo: true, repeat: 1 }, 10.4);
+      tl.to("#scene-product", { opacity: 0, duration: 0.45, ease: "power2.in" }, 12.3);
+
+      // —— Scene 4: Outro (12.2–15s) ——
+      tl.set("#scene-outro", { opacity: 1 }, 12.2);
+      tl.from(".logo-img-xs", { scale: 0.5, opacity: 0, duration: 0.55, ease: "back.out(1.6)" }, 12.35);
+      tl.from(".outro-wordmark", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, 12.65);
+      tl.from(".outro-pill", { scale: 0.85, opacity: 0, duration: 0.45, ease: "back.out(1.4)" }, 13.0);
+      tl.from(".outro-url", { opacity: 0, duration: 0.4 }, 13.35);
+      tl.to(".outro-pill", { boxShadow: "0 8px 32px rgba(61,107,140,0.2)", duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 1 }, 13.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["reels-ui"] = tl;
+    </script>
+  </div>
+</template>

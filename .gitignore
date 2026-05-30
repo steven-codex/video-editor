@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# HyperFrames agent skills (reinstall: npx skills add heygen-com/hyperframes)
+.agents/
+
+# Studio cache
+**/.thumbnails/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Optional: uncomment to keep renders out of git
+# reels-motion/renders/*.mp4
